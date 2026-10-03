@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "prts-chat-mcp": {
+      "command": "/absolute/path/to/prts-chat-mcp/.venv/bin/prts-chat-mcp",
+      "env": {
+        "PRTS_MCP_MODE": "local"
+      }
+    }
+  }
+}

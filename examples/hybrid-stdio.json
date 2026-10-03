@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "prts-chat-mcp": {
+      "command": "/absolute/path/to/prts-chat-mcp/.venv/bin/prts-chat-mcp",
+      "env": {
+        "PRTS_BACKEND_URL": "https://prts.chat",
+        "PRTS_API_KEY": "REPLACE_WITH_PRTS_KEY",
+        "PRTS_MCP_MODE": "hybrid",
+        "PRTS_CORPUS_DIR": "/absolute/path/to/prts-corpus/releases"
+      }
+    }
+  }
+}

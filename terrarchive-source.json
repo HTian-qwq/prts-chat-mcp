@@ -1,0 +1,115 @@
+{
+  "source": "https://github.com/HTian-qwq/prts-terrarchive",
+  "source_directory": "agent/terrarchive",
+  "version": "0.2.0",
+  "files": [
+    {
+      "path": "package.json",
+      "sha256": "5db1e1c428043f6fb430e6b93cf8185e8f79df288611144ddc88fea0e084fd98"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "e88dbd5325e038f53e610f4df4b61108cf198aeeee8324ac41a2e9498338972c"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "1f9b9f4f342eaab444e9cadc2bdd12c560a807242b733dd7fa4a5323857838ff"
+    },
+    {
+      "path": "GAME_ASSETS.md",
+      "sha256": "a9f19dd5a68b8fa3ca695edb0765ae82b0b61a0f0fac1b03402b47a82ab5ce63"
+    },
+    {
+      "path": "src/store.js",
+      "sha256": "f606d90d8d8ee5c4eeec181944775d9d078a9bbf584d787b0bb74d75413be4e2"
+    },
+    {
+      "path": "src/installer.js",
+      "sha256": "aebced98138e451124a60992f312288fd46810c6275fa14c6704b454abb08fe1"
+    },
+    {
+      "path": "src/release-compatibility.js",
+      "sha256": "4bb99f27fb9e36906337838a56c8ad962df57bee8bd9b974bb836ffee7354207"
+    },
+    {
+      "path": "resources/entity-routing.json",
+      "sha256": "79c9b675a66d09f2aa8962a156cf11707488fcb437c65291fe2e3f3fa48e3e3c"
+    },
+    {
+      "path": "shared/catalog.js",
+      "sha256": "9183130d4eae6c11c703d01c89e9cdad7fb6f4d6b0a82e077e8db4a2f9c85422"
+    },
+    {
+      "path": "shared/cloud-projection.js",
+      "sha256": "237f0d55af9dffb36ede2c81ae3fbcf721d2bb65d77be21f06510bfeb4a7e7f7"
+    },
+    {
+      "path": "shared/entity-recognizer.js",
+      "sha256": "589ef374770bfc37e5e84a3681cf664b6c018cb329c5cc2b48e7201ca3b4e8a7"
+    },
+    {
+      "path": "shared/entity-routing.js",
+      "sha256": "bceb880fc4363f75fd98c9ffec36ece9163c61a7eec536d74d070bc0cf4f4fa2"
+    },
+    {
+      "path": "shared/evidence-state.js",
+      "sha256": "4a65359729fd60c357aab2756a407d2b4bd49a8f7d72cfb6d3470faad31d7328"
+    },
+    {
+      "path": "shared/http-response.js",
+      "sha256": "2217195d9b43486ea8f3587affb60217ec5787981475dcf85cff3b893b4ab3a5"
+    },
+    {
+      "path": "shared/platform/buffer.js",
+      "sha256": "7c00130131abf7b9544a21b750b89552cd88591d4713f5b8cf8dfdb90369fe96"
+    },
+    {
+      "path": "shared/platform/compression.js",
+      "sha256": "c29c818e0934ff5266114fdce5ca1f702d6df5798901be4c1ae9d51fcccceeb0"
+    },
+    {
+      "path": "shared/platform/crypto.js",
+      "sha256": "96bafdcb49718753540581251f2fddaabcbe33f3d96d7862b2ecc4da2152e854"
+    },
+    {
+      "path": "shared/platform/node-buffer.js",
+      "sha256": "0801e6fad5df6ce1421b6277535ad86516a4d76efe3859ef1c58785d7e76353b"
+    },
+    {
+      "path": "shared/platform/node-compression.js",
+      "sha256": "d3f7da0ef4c310741a3fd1aa7fac99d0a00ae56296eb3da8244980b08e33e78a"
+    },
+    {
+      "path": "shared/platform/node-crypto.js",
+      "sha256": "4ab0c2aef24c6e58c7c2c1a13c0a2eeccc8f15b779a6e0f76d3a186fd68945e5"
+    },
+    {
+      "path": "shared/read.js",
+      "sha256": "29b086cc71007f458acd0ad78b343d306d01ad2e29904e2d259745235fe02665"
+    },
+    {
+      "path": "shared/search-projection.js",
+      "sha256": "b81ee391a07b74be8443f12fe8a9c5a0cac962c749c7f6785e1d510180e32348"
+    },
+    {
+      "path": "shared/search.js",
+      "sha256": "bd845a99e312c9068869cd15e85f7b0baee7379a58ccddc634da8bceb3c2a906"
+    },
+    {
+      "path": "shared/source-map.js",
+      "sha256": "e184331160c569e6f8d1819488c775aae2c61c92e64cbcb52c3270885d30c13f"
+    },
+    {
+      "path": "shared/timeline.js",
+      "sha256": "c6b1dbc123dd79b962e9f0f7bf2e014c682ddb0655bae58c8abaffc2e7e86694"
+    },
+    {
+      "path": "shared/tool-facade.js",
+      "sha256": "20eee2141cc80ab049ff7d3674847a32f264f88197c0723300daf0ff48561cf8"
+    },
+    {
+      "path": "shared/wiki.js",
+      "sha256": "f6f2124b39ae66230707629f3c4fa45a600e29ffb5a120ef21e737c974fd04c0"
+    }
+  ]
+}
