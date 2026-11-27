@@ -1,6 +1,9 @@
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
+import hashlib
+import hmac
+import time
 from typing import Annotated, Any, Literal
 
 from mcp.server import MCPServer
@@ -13,7 +16,7 @@ from starlette.datastructures import Headers, MutableHeaders
 from starlette.responses import JSONResponse
 
 from prts_chat_mcp import __version__
-from prts_chat_mcp.backend import BackendClient, BackendError
+from prts_chat_mcp.backend import BackendClient, BackendError, FORWARD_HEADERS
 from prts_chat_mcp.config import Settings
 from prts_chat_mcp.local import LocalClient
 from prts_chat_mcp.local_tools import register_local_tools
@@ -129,11 +132,24 @@ def _register_cloud_tools(server, settings):
 class AccessMiddleware:
     """Authenticate every HTTP message, including tool discovery; no shared user key."""
 
-    def __init__(self, app, backend):
-        self.app, self.backend = app, backend
+    def __init__(self, app, backend, forwarding_secret=""):
+        self.app, self.backend, self.forwarding_secret = app, backend, forwarding_secret
 
     async def __call__(self, scope, receive, send):
         if scope["type"] == "http":
+            # Never relay caller-chosen addresses. Sign the trusted ASGI peer for
+            # both authentication and subsequent tools in this HTTP request.
+            scope = dict(scope)
+            scope["headers"] = [(k, v) for k, v in scope["headers"] if k.decode().lower() not in FORWARD_HEADERS]
+            headers = Headers(scope=scope)
+            if self.forwarding_secret and scope.get("client"):
+                address = scope["client"][0]
+                stamp = str(int(time.time()))
+                digest = hashlib.sha256(headers.get("authorization", "").encode()).hexdigest()
+                signature = hmac.new(self.forwarding_secret.encode(),
+                                     f"{stamp}:{address}:{digest}".encode(), hashlib.sha256).hexdigest()
+                scope["headers"].extend((name.encode(), value.encode()) for name, value in zip(
+                    FORWARD_HEADERS, (address, stamp, signature)))
             try:
                 await self.backend.call("access", Headers(scope=scope))
             except BackendError as exc:
@@ -164,5 +180,5 @@ def create_http_app(settings: Settings, *, backend=None):
             allowed_hosts=list(settings.allowed_hosts), allowed_origins=list(settings.allowed_origins),
         ),
     )
-    app.add_middleware(AccessMiddleware, backend=backend)
+    app.add_middleware(AccessMiddleware, backend=backend, forwarding_secret=settings.forwarding_secret)
     return app

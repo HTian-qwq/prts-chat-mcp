@@ -7,6 +7,7 @@ import httpx
 
 
 HEADERS = ("authorization",)
+FORWARD_HEADERS = ("x-prts-client-ip", "x-prts-client-time", "x-prts-client-signature")
 
 
 class BackendError(Exception):
@@ -24,6 +25,10 @@ def credentials(headers):
             or any(len(v) > 4096 or any(ord(c) < 32 or ord(c) > 126 for c in v)
                    for v in result.values())):
         raise BackendError("PRTS_CREDENTIALS_INVALID", 401)
+    if all(headers.get(key) for key in FORWARD_HEADERS):
+        forwarded = {key: headers[key] for key in FORWARD_HEADERS}
+        if all(len(v) <= 128 and all(32 <= ord(c) <= 126 for c in v) for v in forwarded.values()):
+            result.update(forwarded)
     return result
 
 
@@ -31,7 +36,7 @@ class BackendClient:
     def __init__(self, base_url, *, transport=None):
         self.base_url = base_url.rstrip("/") + "/api/external/v1"
         self.http = httpx.AsyncClient(
-            transport=transport, timeout=httpx.Timeout(100, connect=5, pool=5),
+            transport=transport, timeout=httpx.Timeout(270, connect=5, pool=5),
             limits=httpx.Limits(max_connections=32, max_keepalive_connections=16),
             trust_env=False, follow_redirects=False,
         )
@@ -42,7 +47,7 @@ class BackendClient:
             async with self.http.stream(
                 "GET" if payload is None else "POST", self.base_url + "/" + endpoint,
                 headers=headers, json=payload,
-                timeout=5 if endpoint == "access" else 100,
+                timeout=5 if endpoint == "access" else 270,
             ) as response:
                 raw = bytearray()
                 async for chunk in response.aiter_bytes():

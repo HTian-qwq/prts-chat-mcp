@@ -15,6 +15,8 @@ class Settings:
     allowed_hosts: tuple[str, ...] = ("127.0.0.1:*", "localhost:*")
     allowed_origins: tuple[str, ...] = ()
     api_key: str = field(default="", repr=False)
+    forwarding_secret: str = field(default="", repr=False)
+    trusted_proxy_ips: str = "127.0.0.1,::1"
     mode: str = "auto"
     corpus_dir: Path = field(default_factory=lambda: Path(
         os.getenv("XDG_DATA_HOME", str(Path.home() / ".local/share"))
@@ -60,6 +62,8 @@ class Settings:
             allowed_hosts=csv("PRTS_MCP_ALLOWED_HOSTS", "127.0.0.1:*,localhost:*"),
             allowed_origins=csv("PRTS_MCP_ALLOWED_ORIGINS", ""),
             api_key=os.getenv("PRTS_API_KEY", ""),
+            forwarding_secret=os.getenv("PRTS_MCP_IP_FORWARDING_SECRET", ""),
+            trusted_proxy_ips=os.getenv("PRTS_MCP_TRUSTED_PROXY_IPS", "127.0.0.1,::1"),
             mode=os.getenv("PRTS_MCP_MODE", "auto"),
             corpus_dir=Path(os.getenv("PRTS_CORPUS_DIR", str(
                 Path(os.getenv("XDG_DATA_HOME", str(Path.home() / ".local/share")))

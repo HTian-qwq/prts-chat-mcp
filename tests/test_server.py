@@ -83,14 +83,17 @@ async def test_http_protocol_auth_per_request_isolation_and_origins():
         if request.url.path.endswith("/access"):
             return httpx.Response(200, json={"client_id": "ok"})
         return httpx.Response(200, json={"caller": request.headers["authorization"]})
-    app = create_http_app(settings(transport="streamable-http", allowed_hosts=("test",)), backend=backend(respond))
+    app = create_http_app(settings(transport="streamable-http", allowed_hosts=("test",),
+                                   forwarding_secret="test-forwarding-secret"), backend=backend(respond))
     async with app.router.lifespan_context(app):
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app), base_url="http://test") as http:
             listing = {"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}}
             denied = await http.post("/mcp", json=listing)
             assert denied.status_code == 401
             assert not calls  # Server-wide stdio credentials cannot authenticate HTTP users.
-            initialized = await http.post("/mcp", headers=headers(), json={
+            initialized = await http.post("/mcp", headers={**headers(),
+                "X-PRTS-Client-IP": "203.0.113.123", "X-PRTS-Client-Time": "1",
+                "X-PRTS-Client-Signature": "caller-forgery"}, json={
                 "jsonrpc": "2.0", "id": 0, "method": "initialize", "params": {
                     "protocolVersion": "2025-06-18", "capabilities": {},
                     "clientInfo": {"name": "integration-test", "version": "1"},
@@ -112,6 +115,8 @@ async def test_http_protocol_auth_per_request_isolation_and_origins():
                 assert response.json()["result"]["structuredContent"]["caller"] == "Bearer key-" + name
             searches = [r for r in calls if r.url.path.endswith("/search")]
             assert {r.headers["authorization"] for r in searches} == {"Bearer key-one", "Bearer key-two"}
+            assert all(r.headers["x-prts-client-ip"] == "127.0.0.1" for r in calls)
+            assert all(r.headers["x-prts-client-signature"] != "caller-forgery" for r in calls)
             assert all(not any(h.startswith("x-prts-audit-") for h in r.headers) for r in searches)
             oversized = await http.post("/mcp", headers=headers(), content=b"x" * 65537)
             assert oversized.status_code == 413

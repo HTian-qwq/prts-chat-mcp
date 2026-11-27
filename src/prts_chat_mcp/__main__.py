@@ -58,6 +58,7 @@ def main():
     else:
         import uvicorn
         uvicorn.run(create_http_app(settings), host=settings.host, port=settings.port,
+                    forwarded_allow_ips=settings.trusted_proxy_ips,
                     access_log=False, log_level="warning", limit_concurrency=64,
                     backlog=64, timeout_keep_alive=5)
 
